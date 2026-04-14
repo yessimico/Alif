@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Преподаватели — Alif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config={theme:{extend:{colors:{v1:'#7C3AED',v2:'#6D28D9',v3:'#A78BFA',c1:'#F97316',dk:'#08091C',lt:'#F7F5FF'},fontFamily:{head:['"Baloo 2"','cursive'],body:['Inter','sans-serif']}}}}
+  </script>
+  <style>
+    *{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;overflow-x:hidden}h1,h2,h3,h4{font-family:'Baloo 2',cursive}
+    .math-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}.ms{position:absolute;font-family:'Baloo 2',cursive;font-weight:800;color:rgba(255,255,255,.07);animation:fup linear infinite;user-select:none}
+    @keyframes fup{0%{transform:translateY(105vh) rotate(-8deg);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(-8vh) rotate(12deg);opacity:0}}
+    #nav{transition:background .3s,box-shadow .3s}#nav.solid{background:rgba(8,9,28,.97);backdrop-filter:blur(16px);box-shadow:0 2px 40px rgba(0,0,0,.5)}
+    #mob{max-height:0;overflow:hidden;transition:max-height .35s ease,opacity .3s;opacity:0}#mob.open{max-height:520px;opacity:1}
+    .gt{background:linear-gradient(135deg,#A78BFA,#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    #fwa{animation:wapulse 2.5s ease-out infinite}@keyframes wapulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}60%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+    /* Teacher card image */
+    .timg{transition:transform .6s cubic-bezier(.25,.46,.45,.94)}.timg:hover{transform:scale(1.04)}
+    /* Tag badge */
+    .tag{display:inline-flex;align-items:center;padding:2px 10px;border-radius:9999px;font-size:11px;font-weight:600;letter-spacing:.04em}
+    @media(prefers-reduced-motion:reduce){.ms,#fwa{animation:none}*{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+<!-- ══ NAVBAR ══ -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+  <div class="max-w-7xl mx-auto px-5 py-3.5 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0 cursor-pointer">
+      <div class="w-9 h-9 rounded-xl bg-v1 flex items-center justify-center shadow-lg shadow-v1/40"><span class="text-white font-head font-bold text-lg">A</span></div>
+      <span class="font-head font-bold text-white text-xl">Alif</span>
+    </a>
+    <div class="hidden md:flex items-center gap-5 text-[13px] font-medium text-white/80">
+      <a href="index.html#about" class="hover:text-white transition-colors cursor-pointer">О центре</a>
+      <a href="index.html#courses" class="hover:text-white transition-colors cursor-pointer">Курсы</a>
+      <a href="teachers.html" class="text-white font-semibold cursor-pointer border-b border-v3 pb-0.5">Преподаватели</a>
+      <a href="index.html#reviews" class="hover:text-white transition-colors cursor-pointer">Отзывы</a>
+      <a href="index.html#contact" class="hover:text-white transition-colors cursor-pointer">Контакты</a>
+      <a href="index.html#register" class="bg-c1 hover:bg-orange-500 text-white px-5 py-2 rounded-full font-semibold transition-all hover:scale-105 cursor-pointer shadow-lg shadow-c1/30">Записаться</a>
+    </div>
+    <button id="burger" class="md:hidden text-white p-2 cursor-pointer" aria-label="Меню"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div id="mob" class="md:hidden bg-dk px-5 pb-5">
+    <div class="flex flex-col gap-1 pt-2 text-white">
+      <a href="index.html#about" class="py-2.5 hover:text-v3 border-b border-white/10 transition-colors cursor-pointer">О центре</a>
+      <a href="index.html#courses" class="py-2.5 hover:text-v3 border-b border-white/10 transition-colors cursor-pointer">Курсы</a>
+      <a href="teachers.html" class="py-2.5 text-v3 border-b border-white/10 cursor-pointer">Преподаватели</a>
+      <a href="index.html#reviews" class="py-2.5 hover:text-v3 border-b border-white/10 transition-colors cursor-pointer">Отзывы</a>
+      <a href="index.html#register" class="mt-3 bg-c1 text-white text-center py-3 rounded-xl font-semibold cursor-pointer">Записаться бесплатно</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO (mini) ══ -->
+<section class="relative bg-dk overflow-hidden pt-28 pb-16">
+  <div class="math-bg" id="mathBg" aria-hidden="true"></div>
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-v1/20 blur-[100px]"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-5 text-center">
+    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white/80 text-xs font-medium px-4 py-1.5 rounded-full mb-5" data-aos="fade-down">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z"/></svg>
+      13 опытных преподавателей
+    </div>
+    <h1 class="font-head font-extrabold text-white text-4xl sm:text-5xl mb-4" data-aos="fade-up">
+      Наши <span class="gt">преподаватели</span>
+    </h1>
+    <p class="text-white/60 text-base max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+      Профессионалы своего дела — опытные педагоги, умеющие объяснять сложное простым языком
+    </p>
+  </div>
+  <div class="absolute bottom-0 left-0 right-0"><svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full block"><path d="M0,30 C480,0 960,50 1440,15 L1440,50 L0,50 Z" fill="#ffffff"/></svg></div>
+</section>
+
+<!-- ══ TEACHERS — alternating layout ══ -->
+<section class="py-16 bg-white">
+  <div class="max-w-6xl mx-auto px-5 space-y-20" id="teachersList"></div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="py-20 bg-dk relative overflow-hidden">
+  <div class="math-bg" id="mathBg2" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-v1/20 to-c1/10"></div>
+  <div class="relative z-10 text-center px-5">
+    <h2 class="font-head font-extrabold text-white text-3xl sm:text-4xl mb-4" data-aos="fade-up">Готовы начать?</h2>
+    <p class="text-white/60 mb-8 max-w-md mx-auto" data-aos="fade-up" data-aos-delay="100">Запишитесь на бесплатное пробное занятие — первый шаг к отличным оценкам</p>
+    <a href="index.html#register" class="inline-flex items-center gap-3 bg-c1 hover:bg-orange-500 text-white font-head font-bold text-lg px-10 py-4 rounded-2xl shadow-xl shadow-c1/30 transition-all hover:scale-105 hover:-translate-y-1 cursor-pointer" data-aos="zoom-in" data-aos-delay="200">
+      Записаться на пробный урок
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="bg-[#050611] text-white py-10">
+  <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-xl bg-v1 flex items-center justify-center"><span class="font-head font-bold">A</span></div><span class="font-head font-bold">Alif</span></div>
+    <div class="flex items-center gap-5 text-white/40 text-sm">
+      <a href="index.html" class="hover:text-white transition-colors cursor-pointer">Главная</a>
+      <a href="index.html#courses" class="hover:text-white transition-colors cursor-pointer">Курсы</a>
+      <a href="index.html#register" class="hover:text-white transition-colors cursor-pointer">Записаться</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="https://wa.me/77785267913" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-[#25D366]/20 flex items-center justify-center hover:bg-[#25D366]/40 transition-colors cursor-pointer"><svg class="w-4 h-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+      <a href="https://www.instagram.com/dastan_kenzhebek_math" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-pink-500/20 flex items-center justify-center hover:bg-pink-500/40 transition-colors cursor-pointer"><svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a id="fwa" href="https://wa.me/77785267913?text=Хочу%20записаться%20на%20пробное%20занятие%20в%20центр%20Alif" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-transform" aria-label="WhatsApp">
+  <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({once:true,offset:80,duration:800});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60));
+const mob=document.getElementById('mob');
+document.getElementById('burger').addEventListener('click',()=>mob.classList.toggle('open'));
+
+function spawnMath(id,n=16){
+  const s=['+','−','×','÷','=','π','∑','√','∞','%','²','x','y','α','∫','Δ'];
+  const c=document.getElementById(id);if(!c)return;
+  for(let i=0;i<n;i++){const e=document.createElement('span');e.className='ms';e.textContent=s[Math.floor(Math.random()*s.length)];e.style.cssText=`left:${Math.random()*100}%;font-size:${1.4+Math.random()*2.8}rem;animation-duration:${14+Math.random()*18}s;animation-delay:${Math.random()*16}s`;c.appendChild(e);}
+}
+spawnMath('mathBg');spawnMath('mathBg2');
+
+const teachers=[
+  {
+    img:'assets/images/teachers/esim.png',
+    name:'Есім Мейрамбек',
+    subj:'Математика · Олимпиады',
+    bio:[
+      'Окончил Foundation Nazarbayev University (2023)',
+      'Опыт преподавателя по олимпиадной математике в «Zerdeli International School» 2023–2024',
+      'Astana IT University, Факультет Big Data Analysis; IELTS 6.5; SAT 1330',
+      'Преподаватель в образовательном центре «Ақылды мектеп» 2024',
+      '1 место — Международный этап ISIF (Индонезия) по прикладной математике 2023',
+      '1 место — Республиканский этап по научным проектам по прикладной математике 2022',
+    ]
+  },
+  {
+    img:'assets/images/teachers/dimash.png',
+    name:'Ибарим Димаш',
+    subj:'Физика · Математика',
+    bio:[
+      'Выпускник НИШ ФМН г. Тараз (2025); IELTS 7.5; NUET 181',
+      'Подготавливает учеников 9–10 класса НИШ ФМН г. Тараз к внешнему экзамену Кэмбридж по физике',
+      'Представитель (Major Representative) факультета 1-курсников в Назарбаев Университете',
+      'Nazarbayev University, Школа Гуманитарных и Естественных наук, бакалавриат Физики',
+      'Сдал экзамен A-Level CIE по физике в 12 классе НИШ на А* по всем компонентам',
+      '1 место — международный конкурс им. Вернадского; финалист National Chemical Battles 2024',
+    ]
+  },
+  {
+    img:'assets/images/teachers/ayazhan.png',
+    name:'Мухамедиярова Аяжан',
+    subj:'Математика · Физика · Информатика',
+    bio:[
+      'Школа программирования «Алгоритмика» — 1 год',
+      'СГУ им. Шакарима, специальность: Вычислительная техника и программное обеспечение',
+      'Золотая медаль по окончании школы; Красный диплом университета',
+      'Программист и аналитик "B-apps" — 1 год',
+      'Репетитор по физике, математике и информатике — 3 года (центры «Эрудит», «Shanyraq Study»)',
+      '1 место — Республиканская олимпиада по математике «Сатпаева»',
+    ]
+  },
+  {
+    img:'assets/images/teachers/beksultan.png',
+    name:'Жарылқасым Бексұлтан',
+    subj:'Математика · Физика',
+    bio:[
+      'Окончил Назарбаевскую школу / НИШ (2025)',
+      'ЕНТ 137; IELTS 7.5; SAT 1340; NUET 169',
+      'Опыт преподавателя по математике и физике в «Newton School»',
+      'Nazarbayev University, Факультет Mining and Geology, Petroleum Engineering',
+      'Опыт подготовки детей к вступительным экзаменам НИШ/КТЛ',
+      'Оценки A, A* по A-Level CIE — математика и физика',
+    ]
+  },
+  {
+    img:'assets/images/teachers/symbat.png',
+    name:'Сымбат Кыдырбаева',
+    subj:'Математика · ЕНТ',
+    bio:[
+      'Обучаюсь в КБТУ на гранте, специальность «Менеджмент» — обучение полностью на английском',
+      'Курсы Calculus I и Calculus II (высшая математика) на английском, оба закрыты на 90+',
+      'Окончила с отличием школу-гимназию с. Алмалыбак',
+      'ЕНТ по математике — 49/50 (2024); математическая грамотность — 10/10',
+      'Индивидуальный темп обучения, обратная связь родителям после каждого урока',
+    ]
+  },
+  {
+    img:'assets/images/teachers/dauren.png',
+    name:'Балгабей Даурен',
+    subj:'SAT · IELTS · Математика',
+    bio:[
+      'II курс Nazarbayev University, Факультет Computer Science (IT)',
+      'Репетитор SAT в подготовительной школе "Genius Zone" 2023',
+      'IELTS 7.5; SAT 1440; самостоятельная работа репетитором SAT, IELTS и General English с 2023',
+      'Преподаватель General English и экзаменатор сертификаций в центре "Miss Akzharkyn & KO" 2024',
+      '2 место конкурса по математике 2022; 3 место «First Lego League Challenge» 2023',
+    ]
+  },
+  {
+    img:'assets/images/teachers/nurdaulet.png',
+    name:'Абитаев Нурдаулет',
+    subj:'Математика · Высшая математика',
+    bio:[
+      'Выпускник КазНПУ им. Абая, факультет ФизМатИнф',
+      'Опыт преподавания высшей математики в ВУЗе (2024–2025); авторские конспекты по темам',
+      'Автор научных статей по матанализу и теории чисел',
+      'Рекордсмен школы за все время по баллам ЕНТ',
+      'Опыт преподавания в онлайн-школе EasyEnt (2024) и в кафедре ЕНТ (2025)',
+    ]
+  },
+  {
+    img:'assets/images/teachers/dinmuhammed.png',
+    name:'Темірболат Дінмұхаммед',
+    subj:'Математика · Физика',
+    bio:[
+      'Окончил Foundation Nazarbayev University (2025)',
+      'IELTS 7; SAT 1430 (Math 780); МЭСК: Math A, Phys A',
+      'ЕНТ 134; математическая грамотность 10/10; физика 49/50; математика 49/50',
+      'Nazarbayev University, Факультет Mechanical and Aerospace Engineering',
+      'Опыт преподавателя по математике и физике в «Элит стади» с 2025',
+      'Опыт преподавателя по физике НИШ в «S» academy с 2025',
+    ]
+  },
+  {
+    img:'assets/images/teachers/almas.png',
+    name:'Алмас',
+    subj:'Математика · Физика',
+    bio:[
+      'Окончил Foundation Nazarbayev University (2024)',
+      'Международный сертификат — победа в проекте Techvortex (октябрь 2023) по физике',
+      'Преподаватель в образовательных центрах «АФМШ» и «Elite Study» 2025–2026',
+      'Nazarbayev University, Факультет Mechanical & Aerospace Engineering; IELTS 6.5; NUET 144',
+      'Caspian Startup 2023 — полуфиналист; опыт преподавания более 2 лет',
+    ]
+  },
+  {
+    img:'assets/images/teachers/abylai.png',
+    name:'Жанысбек Абылай',
+    subj:'Математика · Английский',
+    bio:[
+      'Обучаюсь в Nazarbayev University, бакалавриат (2025–2029)',
+      'Опыт преподавателя по математике в "Next Generation Academy" 2024–2025',
+      'Преподаватель начальных классов в образовательном центре «Nurly tan» 2024',
+      'IELTS 7.5; SAT 1480',
+      'Опыт преподавания английского для начальных классов, индивидуальные ученики',
+    ]
+  },
+  {
+    img:'assets/images/teachers/sabira.png',
+    name:'Талгатова Сабира',
+    subj:'Физика · Математика',
+    bio:[
+      'Выпускница Назарбаев Интеллектуальной школы (2025)',
+      'ЕНТ физика — 49/50; ЕНТ математика — 40/50',
+      'Участница олимпиад по физике; тренер в Aiplus — 1 месяц',
+      'KBTU (2029); SAT Math 700',
+      'Преподаватель в Tesla Education — 2 месяца; индивидуальный репетитор — более года',
+    ]
+  },
+  {
+    img:'assets/images/teachers/zholzhan.png',
+    name:'Оркен Жолжан',
+    subj:'Физика · Математика',
+    bio:[
+      'Окончил КазНУ им. Аль-Фараби, физико-технический факультет, «Ядерная физика» (бакалавр 2019, магистратура 2021)',
+      '2019–2021 — преподаватель в образовательном центре "Qstem"',
+      '2022–2023 — преподаватель в "Kyzylzhar high school"',
+      'Магистратура по «Научной физике», Актюбинский региональный университет им. К. Жубанова (2024)',
+      '2024–2026 — преподаю в образовательном центре "Axioma study"',
+      'Опыт преподавания физики и математики — 8 лет; множество наград на олимпиадах',
+    ]
+  },
+  {
+    img:'assets/images/teachers/zhasmin.png',
+    name:'Шырынбай Жасмин',
+    subj:'Математика · SAT · IELTS',
+    bio:[
+      'Выпускница НИШ (2025); Nazarbayev University (с 2025); IELTS 7.5 (C1); SAT 1390 (Math 750); NUET 170 (Math 90)',
+      'Работа с более чем 100 учениками, включая иностранных (Россия, Беларусь, Украина)',
+      'Преподаватель математики (МЭСК), английского в StudyLink; SAT Math в GeniusZone',
+      'Куратор программ SAT Math и IELTS в Master Education (MasterSAT)',
+      'Подготовка к SAT, IELTS, МЭСК; индивидуальное академическое сопровождение',
+    ]
+  },
+];
+
+const tagColors=['bg-violet-100 text-violet-700','bg-blue-100 text-blue-700','bg-orange-100 text-orange-700','bg-emerald-100 text-emerald-700','bg-pink-100 text-pink-700','bg-cyan-100 text-cyan-700','bg-yellow-100 text-yellow-700'];
+
+const list=document.getElementById('teachersList');
+teachers.forEach((t,i)=>{
+  const isLeft=i%2===0;
+  const tc=tagColors[i%tagColors.length];
+  const section=document.createElement('div');
+  section.className=`grid md:grid-cols-2 gap-10 lg:gap-16 items-center`;
+
+  const imgDiv=document.createElement('div');
+  imgDiv.dataset.aos=isLeft?'fade-right':'fade-left';
+  imgDiv.dataset.aosDuration='900';
+  imgDiv.className='relative';
+  imgDiv.innerHTML=`
+    <div class="absolute -inset-4 bg-gradient-to-br from-v1/15 to-c1/10 rounded-3xl blur-2xl"></div>
+    <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/5] max-w-xs mx-auto md:max-w-none">
+      <img src="${t.img}" alt="${t.name}" class="timg w-full h-full object-cover object-top" loading="lazy"/>
+      <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+        <div class="font-head font-bold text-white text-lg mb-1">${t.name}</div>
+        <span class="tag ${tc}">${t.subj}</span>
+      </div>
+    </div>
+  `;
+
+  const bioItems=t.bio.map(b=>`
+    <li class="flex items-start gap-2.5">
+      <div class="w-5 h-5 rounded-full bg-gradient-to-br from-v1 to-c1 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <span class="text-gray-600 text-sm leading-relaxed">${b}</span>
+    </li>`).join('');
+
+  const infoDiv=document.createElement('div');
+  infoDiv.dataset.aos=isLeft?'fade-left':'fade-right';
+  infoDiv.dataset.aosDuration='900';
+  infoDiv.dataset.aosDelay='150';
+  infoDiv.innerHTML=`
+    <div class="inline-flex items-center gap-2 bg-lt text-v1 text-xs font-semibold px-4 py-1 rounded-full mb-4 tracking-wider uppercase">
+      Преподаватель центра Alif
+    </div>
+    <h2 class="font-head font-extrabold text-2xl sm:text-3xl text-gray-900 mb-2">${t.name}</h2>
+    <div class="w-12 h-1 bg-gradient-to-r from-v1 to-c1 rounded-full mb-5"></div>
+    <ul class="space-y-2.5 mb-7">${bioItems}</ul>
+    <a href="index.html#register" class="inline-flex items-center gap-2 bg-v1 hover:bg-v2 text-white font-head font-semibold px-6 py-3 rounded-xl cursor-pointer transition-all hover:scale-105 shadow-lg shadow-v1/25">
+      Записаться к этому преподавателю
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </a>
+  `;
+
+  if(isLeft){section.appendChild(imgDiv);section.appendChild(infoDiv);}
+  else{section.appendChild(infoDiv);section.appendChild(imgDiv);}
+
+  // Mobile: always img first
+  if(!isLeft){
+    section.classList.add('md:flex-row-reverse');
+    // swap order on mobile via CSS order
+    imgDiv.style.order='-1';
+    infoDiv.style.order='0';
+  }
+
+  list.appendChild(section);
+  // Separator (except last)
+  if(i<teachers.length-1){
+    const sep=document.createElement('div');sep.className='border-t border-gray-100';list.appendChild(sep);
+  }
+});
+AOS.refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Орынбек/Desktop/преподаватели/**)",
+      "Read(//c/Users/Орынбек/Desktop/отзывы Алиф/**)",
+      "Read(//c/Users/Орынбек/Desktop/уроки/**)",
+      "Bash(python3 \"C:/Users/Орынбек/.claude/skills/ui-ux-pro-max/scripts/search.py\" \"education math online learning center kids elegant professional\" --design-system -p \"Alif Education Center\")",
+      "Bash(python \"C:/Users/Орынбек/.claude/skills/ui-ux-pro-max/scripts/search.py\" \"education math online learning center kids elegant professional\" --design-system -p \"Alif Education Center\")",
+      "Bash(mkdir -p \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/teachers\")",
+      "Bash(mkdir -p \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/reviews\")",
+      "Bash(mkdir -p \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/lessons\")",
+      "Bash(cp \"C:/Users/Орынбек/Desktop/преподаватели/\"* \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/teachers/\")",
+      "Bash(cp \"C:/Users/Орынбек/Desktop/отзывы Алиф/\"* \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/reviews/\")",
+      "Bash(cp \"C:/Users/Орынбек/Desktop/уроки/\"* \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/lessons/\")",
+      "Read(//c/Users/Орынбек/Desktop/tem/**)",
+      "Read(//c/Users/Орынбек/Desktop/New folder/**)",
+      "Bash(python \"C:/Users/Орынбек/IdeaProjects/alif/gen_courses.py\")",
+      "Bash(cp \"C:/Users/Орынбек/Desktop/преподаватели/Мейрамбек Есім.png\" \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/teachers/esim.png\")",
+      "Bash(cp \"C:/Users/Орынбек/Desktop/преподаватели/Ибраим Димаш.png\" \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/teachers/dimash.png\")",
+      "Bash(cp \"C:/Users/Орынбек/Desktop/преподаватели/Мухамедиярова Аяжан.png\" \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/teachers/ayazhan.png\")",
+      "Bash(cp \"C:/Users/Орынбек/Desktop/преподаватели/Жарылқасым Бексұлтан.png\" \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/teachers/beksultan.png\")",
+      "Bash(cp \"C:/Users/Орынбек/Desktop/преподаватели/Сымбат Кыдырбаева.png\" \"C:/Users/Орынбек/IdeaProjects/alif/assets/images/teachers/symbat.png\")",
+      "Bash(python3:*)",
+      "Bash(powershell -Command \"\\(Get-Content 'C:/Users/Орынбек/IdeaProjects/alif/index.html' -Encoding UTF8\\) -replace 'результат уже через месяц', 'доказанные результаты' | Set-Content 'C:/Users/Орынбек/IdeaProjects/alif/index.html' -Encoding UTF8\")",
+      "Bash(powershell -Command \"\\(Get-Content 'C:/Users/Орынбек/IdeaProjects/alif/index.html' -Encoding UTF8\\) -replace 'улучшили оценки по математике и физике за первый месяц', 'улучшили оценки по математике и физике' | Set-Content 'C:/Users/Орынбек/IdeaProjects/alif/index.html' -Encoding UTF8\")"
+    ]
+  }
+}

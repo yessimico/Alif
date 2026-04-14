@@ -1,0 +1,478 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alif — Образовательный центр онлайн</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config={theme:{extend:{colors:{v1:'#7C3AED',v2:'#6D28D9',v3:'#A78BFA',c1:'#F97316',dk:'#08091C',dk2:'#0F1028',lt:'#F7F5FF'},fontFamily:{head:['"Baloo 2"','cursive'],body:['Inter','sans-serif']}}}}
+  </script>
+  <style>
+    *{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;overflow-x:hidden}h1,h2,h3,h4{font-family:'Baloo 2',cursive}
+    .math-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}.ms{position:absolute;font-family:'Baloo 2',cursive;font-weight:800;color:rgba(255,255,255,.07);animation:fup linear infinite;user-select:none}
+    @keyframes fup{0%{transform:translateY(105vh) rotate(-8deg);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(-8vh) rotate(12deg);opacity:0}}
+    #nav{transition:background .3s,box-shadow .3s}#nav.solid{background:rgba(8,9,28,.97);backdrop-filter:blur(16px);box-shadow:0 2px 40px rgba(0,0,0,.5)}
+    #mob{max-height:0;overflow:hidden;transition:max-height .35s ease,opacity .3s;opacity:0}#mob.open{max-height:520px;opacity:1}
+    .sh::after{content:'';display:block;width:52px;height:4px;background:linear-gradient(90deg,#7C3AED,#F97316);border-radius:2px;margin:10px auto 0}
+    .gt{background:linear-gradient(135deg,#A78BFA,#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .ccard{transition:transform .3s,box-shadow .3s}.ccard:hover{transform:translateY(-10px);box-shadow:0 24px 48px rgba(124,58,237,.18)}
+    #fwa{animation:wapulse 2.5s ease-out infinite}@keyframes wapulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}60%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+    .rcard{transition:transform .3s,box-shadow .3s}.rcard:hover{transform:scale(1.04);box-shadow:0 16px 40px rgba(124,58,237,.2)}
+    .fi{transition:border-color .2s,box-shadow .2s}.fi:focus{outline:none;border-color:#7C3AED;box-shadow:0 0 0 3px rgba(124,58,237,.2)}
+    .playpulse{animation:pp 2s ease-out infinite}@keyframes pp{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.7)}60%{box-shadow:0 0 0 18px rgba(249,115,22,0)}}
+    .ddwrap:hover .ddmenu{opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important}
+    .ddmenu{transition:opacity .2s,transform .2s;transform:translateY(-8px)}
+    .limgh{transition:transform .5s}.limgh:hover{transform:scale(1.06)}
+    .trustitem:hover .ticon{transform:scale(1.15) rotate(-5deg)}.ticon{transition:transform .3s}
+    @media(prefers-reduced-motion:reduce){.ms,#fwa,.playpulse{animation:none}*{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+<!-- ══ NAVBAR ══ -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+  <div class="max-w-7xl mx-auto px-5 py-3.5 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 flex-shrink-0 cursor-pointer">
+      <div class="w-9 h-9 rounded-xl bg-v1 flex items-center justify-center shadow-lg shadow-v1/40">
+        <span class="text-white font-head font-bold text-lg">A</span>
+      </div>
+      <span class="font-head font-bold text-white text-xl">Alif</span>
+    </a>
+    <div class="hidden md:flex items-center gap-5 text-[13px] font-medium text-white/80">
+      <a href="#about" class="hover:text-white transition-colors cursor-pointer">О центре</a>
+      <div class="ddwrap relative">
+        <button class="hover:text-white flex items-center gap-1 cursor-pointer transition-colors">Курсы
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="ddmenu absolute top-full left-1/2 -translate-x-1/2 mt-3 w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 py-2 opacity-0 pointer-events-none">
+          <a href="courses/repetitorstvo.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-lt transition-colors cursor-pointer group"><div class="w-8 h-8 rounded-lg bg-violet-100 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-v1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13"/></svg></div><span class="text-sm text-gray-700 group-hover:text-v1 font-medium">Репетиторство</span></a>
+          <a href="courses/nish.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-lt transition-colors cursor-pointer group"><div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332"/></svg></div><span class="text-sm text-gray-700 group-hover:text-blue-600 font-medium">Поступление в НИШ и РФМШ</span></a>
+          <a href="courses/ent.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-lt transition-colors cursor-pointer group"><div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><span class="text-sm text-gray-700 group-hover:text-orange-500 font-medium">ЕНТ и международные экзамены</span></a>
+          <a href="courses/olimpiad.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-lt transition-colors cursor-pointer group"><div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602"/></svg></div><span class="text-sm text-gray-700 group-hover:text-emerald-600 font-medium">Олимпиадная математика</span></a>
+          <a href="courses/summer.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-lt transition-colors cursor-pointer group"><div class="w-8 h-8 rounded-lg bg-yellow-100 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3"/></svg></div><span class="text-sm text-gray-700 group-hover:text-yellow-600 font-medium">Летняя школа</span></a>
+          <a href="courses/online.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-lt transition-colors cursor-pointer group"><div class="w-8 h-8 rounded-lg bg-cyan-100 flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0H3"/></svg></div><span class="text-sm text-gray-700 group-hover:text-cyan-600 font-medium">Репетиторство онлайн</span></a>
+        </div>
+      </div>
+      <a href="teachers.html" class="hover:text-white transition-colors cursor-pointer">Преподаватели</a>
+      <a href="#reviews" class="hover:text-white transition-colors cursor-pointer">Отзывы</a>
+      <a href="#contact" class="hover:text-white transition-colors cursor-pointer">Контакты</a>
+      <a href="#register" class="bg-c1 hover:bg-orange-500 text-white px-5 py-2 rounded-full font-semibold transition-all hover:scale-105 cursor-pointer shadow-lg shadow-c1/30">Записаться</a>
+    </div>
+    <button id="burger" class="md:hidden text-white p-2 cursor-pointer" aria-label="Меню">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mob" class="md:hidden bg-dk px-5 pb-5">
+    <div class="flex flex-col gap-1 pt-2 text-white">
+      <a href="#about" class="py-2.5 hover:text-v3 border-b border-white/10 transition-colors cursor-pointer" onclick="closeMob()">О центре</a>
+      <a href="#courses" class="py-2.5 hover:text-v3 border-b border-white/10 transition-colors cursor-pointer" onclick="closeMob()">Курсы</a>
+      <a href="teachers.html" class="py-2.5 hover:text-v3 border-b border-white/10 transition-colors cursor-pointer">Преподаватели</a>
+      <a href="#reviews" class="py-2.5 hover:text-v3 border-b border-white/10 transition-colors cursor-pointer" onclick="closeMob()">Отзывы</a>
+      <a href="#contact" class="py-2.5 hover:text-v3 border-b border-white/10 transition-colors cursor-pointer" onclick="closeMob()">Контакты</a>
+      <a href="#register" class="mt-3 bg-c1 text-white text-center py-3 rounded-xl font-semibold cursor-pointer" onclick="closeMob()">Записаться бесплатно</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero" class="relative min-h-screen bg-dk overflow-hidden flex items-center">
+  <div class="math-bg" id="mathBg" aria-hidden="true"></div>
+  <div class="absolute top-1/3 right-0 w-[600px] h-[600px] rounded-full bg-v1/20 blur-[120px]"></div>
+  <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-c1/10 blur-3xl"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-5 pt-28 pb-24 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/15 text-white/90 text-xs font-medium px-4 py-2 rounded-full mb-7" data-aos="fade-down">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+        Онлайн · Математика, Физика, Химия · 1–11 класс
+      </div>
+      <h1 class="font-head font-extrabold text-white leading-tight mb-5" style="font-size:clamp(2.4rem,5.5vw,4.2rem)" data-aos="fade-right" data-aos-delay="100">
+        Открой путь<br/>к <span class="gt">отличным</span><br/>оценкам
+      </h1>
+      <p class="text-white/65 text-base sm:text-lg leading-relaxed mb-9 max-w-lg" data-aos="fade-right" data-aos-delay="200">
+        Центр Alif — онлайн-занятия по математике и точным наукам. Опытные педагоги, индивидуальный подход, доказанные результаты.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-12" data-aos="fade-up" data-aos-delay="300">
+        <a href="#register" class="bg-c1 hover:bg-orange-500 text-white font-head font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-c1/30 transition-all hover:scale-105 hover:-translate-y-1 cursor-pointer">
+          Записаться на пробный урок
+        </a>
+        <a href="#courses" class="bg-white/10 hover:bg-white/18 backdrop-blur border border-white/20 text-white font-head font-semibold text-base px-8 py-4 rounded-2xl transition-all cursor-pointer">
+          Смотреть курсы
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-8" data-aos="fade-up" data-aos-delay="400">
+        <div><div class="text-2xl font-head font-extrabold text-white"><span class="counter" data-to="500" data-suf="+">0</span></div><div class="text-white/45 text-xs mt-0.5">учеников</div></div>
+        <div class="w-px bg-white/15"></div>
+        <div><div class="text-2xl font-head font-extrabold text-white"><span class="counter" data-to="94" data-suf="%">0</span></div><div class="text-white/45 text-xs mt-0.5">сдают ЕНТ на макс.</div></div>
+        <div class="w-px bg-white/15"></div>
+        <div><div class="text-2xl font-head font-extrabold text-white"><span class="counter" data-to="13" data-suf="">0</span></div><div class="text-white/45 text-xs mt-0.5">преподавателей</div></div>
+        <div class="w-px bg-white/15"></div>
+        <div><div class="text-2xl font-head font-extrabold text-white"><span class="counter" data-to="5" data-suf=" лет">0</span></div><div class="text-white/45 text-xs mt-0.5">опыта</div></div>
+      </div>
+    </div>
+    <div class="hidden md:flex flex-col gap-4" data-aos="fade-left" data-aos-delay="200">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-white/8 backdrop-blur border border-white/12 rounded-2xl p-5"><div class="text-v3 font-head font-bold text-3xl mb-1">№1</div><div class="text-white/70 text-xs">По подготовке к ЕНТ по математике</div></div>
+        <div class="bg-white/8 backdrop-blur border border-white/12 rounded-2xl p-5"><div class="text-c1 font-head font-bold text-3xl mb-1">100%</div><div class="text-white/70 text-xs">Живые уроки, не записи</div></div>
+      </div>
+      <div class="bg-white/8 backdrop-blur border border-white/12 rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-v1/30 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-v3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+        </div>
+        <div><div class="text-white font-head font-bold text-sm">Подготовка к ЕНТ, НИШ, РФМШ</div><div class="text-white/50 text-xs mt-0.5">Авторская методика и актуальные материалы 2024</div></div>
+      </div>
+      <div class="bg-white/8 backdrop-blur border border-white/12 rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-c1/20 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-c1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+        </div>
+        <div><div class="text-white font-head font-bold text-sm">Из любой точки Казахстана</div><div class="text-white/50 text-xs mt-0.5">Онлайн с интерактивной доской</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-0 left-0 right-0"><svg viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full block"><path d="M0,50 C360,0 1080,72 1440,20 L1440,72 L0,72 Z" fill="#ffffff"/></svg></div>
+</section>
+
+<!-- ══ О КОМПАНИИ ══ -->
+<section id="about" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-lt text-v1 text-xs font-semibold px-4 py-1 rounded-full mb-3 tracking-wider uppercase" data-aos="fade-up">О нас</span>
+      <h2 class="sh font-head font-extrabold text-3xl sm:text-4xl text-gray-900" data-aos="fade-up" data-aos-delay="100">О компании</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 lg:gap-14">
+      <div class="space-y-7">
+        <div class="flex gap-5" data-aos="fade-right">
+          <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-v1/10 flex items-center justify-center"><svg class="w-7 h-7 text-v1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25"/></svg></div>
+          <div><div class="text-4xl font-head font-extrabold text-v1 leading-none mb-1">2020 <span class="text-gray-400 text-sm font-body font-normal">год основания</span></div><p class="text-gray-500 text-sm leading-relaxed">С 2020 года мы помогаем школьникам понимать точные науки. Наш центр вырос из маленькой группы до крупной онлайн-школы с преподавателями по всему Казахстану.</p></div>
+        </div>
+        <div class="flex gap-5" data-aos="fade-right" data-aos-delay="100">
+          <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-c1/10 flex items-center justify-center"><svg class="w-7 h-7 text-c1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></div>
+          <div><h3 class="font-head font-bold text-lg text-gray-900 mb-1">Наша миссия</h3><p class="text-gray-500 text-sm leading-relaxed">Изменить жизнь будущего поколения с помощью качественного образования. Каждый ученик способен сдать ЕНТ на максимальный балл.</p></div>
+        </div>
+      </div>
+      <div class="space-y-7">
+        <div class="flex gap-5" data-aos="fade-left">
+          <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center"><svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689"/></svg></div>
+          <div><h3 class="font-head font-bold text-lg text-gray-900 mb-1">Решаем любые задачи</h3><p class="text-gray-500 text-sm leading-relaxed">От подтягивания оценок до поступления в НИШ, РФМШ, ЕНТ и международных экзаменов. Наша методика позволяет достичь результата даже с нуля.</p></div>
+        </div>
+        <div class="flex gap-5" data-aos="fade-left" data-aos-delay="100">
+          <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center"><svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg></div>
+          <div><h3 class="font-head font-bold text-lg text-gray-900 mb-1">Расстояние — не преграда</h3><p class="text-gray-500 text-sm leading-relaxed">Работаем с учениками из любых городов Казахстана и зарубежья. Занятия онлайн с той же эффективностью, что и очные.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ КУРСЫ ══ -->
+<section id="courses" class="py-20 bg-lt">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-v1/10 text-v1 text-xs font-semibold px-4 py-1 rounded-full mb-3 tracking-wider uppercase" data-aos="fade-up">Направления</span>
+      <h2 class="sh font-head font-extrabold text-3xl sm:text-4xl text-gray-900" data-aos="fade-up" data-aos-delay="100">Курсы</h2>
+      <p class="text-gray-500 mt-4 text-sm max-w-lg mx-auto" data-aos="fade-up" data-aos-delay="150">Нажмите «Подробнее» — откроется страница с деталями курса</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="ccard bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-violet-200 cursor-pointer group" data-aos="fade-up">
+        <div class="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-7 h-7 text-v1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+        <h3 class="font-head font-bold text-xl text-gray-900 mb-3">Репетиторство</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Для тех, кому нужно улучшить знания, устранить пробелы и повысить оценки по предметам: Математика, Физика, Химия, Биология, Информатика.</p>
+        <a href="courses/repetitorstvo.html" class="inline-flex items-center gap-2 text-v1 font-semibold text-sm hover:gap-3 transition-all cursor-pointer">Подробнее <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      </div>
+      <div class="ccard bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-blue-200 cursor-pointer group" data-aos="fade-up" data-aos-delay="80">
+        <div class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg></div>
+        <h3 class="font-head font-bold text-xl text-gray-900 mb-3">Поступление в НИШ и РФМШ</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Направление разработано для учеников, желающих поступить в специализированные школы — НИШ и Республиканскую физико-математическую школу.</p>
+        <a href="courses/nish.html" class="inline-flex items-center gap-2 text-blue-600 font-semibold text-sm hover:gap-3 transition-all cursor-pointer">Подробнее <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      </div>
+      <div class="ccard bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-orange-200 cursor-pointer group" data-aos="fade-up" data-aos-delay="160">
+        <div class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg></div>
+        <h3 class="font-head font-bold text-xl text-gray-900 mb-3">ЕНТ и международные экзамены</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Подготовка к ЕНТ на базе актуальных тестов. Также готовим к ХТА, ЕГЭ, SAT и ACT.</p>
+        <a href="courses/ent.html" class="inline-flex items-center gap-2 text-orange-500 font-semibold text-sm hover:gap-3 transition-all cursor-pointer">Подробнее <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      </div>
+      <div class="ccard bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-emerald-200 cursor-pointer group" data-aos="fade-up" data-aos-delay="80">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg></div>
+        <h3 class="font-head font-bold text-xl text-gray-900 mb-3">Олимпиадная математика</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Разработано для учеников, желающих участвовать и побеждать в математических олимпиадах различного уровня.</p>
+        <a href="courses/olimpiad.html" class="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm hover:gap-3 transition-all cursor-pointer">Подробнее <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      </div>
+      <div class="ccard bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-yellow-200 cursor-pointer group" data-aos="fade-up" data-aos-delay="160">
+        <div class="w-14 h-14 rounded-2xl bg-yellow-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-7 h-7 text-yellow-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg></div>
+        <h3 class="font-head font-bold text-xl text-gray-900 mb-3">Летняя школа</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Занятия в летнее время: интенсивный курс по математике, физике и информатике. Опередите класс на следующий год!</p>
+        <a href="courses/summer.html" class="inline-flex items-center gap-2 text-yellow-600 font-semibold text-sm hover:gap-3 transition-all cursor-pointer">Подробнее <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      </div>
+      <div class="ccard bg-white rounded-3xl p-7 shadow-sm border border-gray-100 hover:border-cyan-200 cursor-pointer group" data-aos="fade-up" data-aos-delay="240">
+        <div class="w-14 h-14 rounded-2xl bg-cyan-100 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-7 h-7 text-cyan-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg></div>
+        <h3 class="font-head font-bold text-xl text-gray-900 mb-3">Репетиторство онлайн</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Для учеников из любого города. Те же преподаватели, та же эффективность — только из дома с интерактивной доской.</p>
+        <a href="courses/online.html" class="inline-flex items-center gap-2 text-cyan-600 font-semibold text-sm hover:gap-3 transition-all cursor-pointer">Подробнее <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ПОЧЕМУ НАМ ДОВЕРЯЮТ ══ -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-lt text-v1 text-xs font-semibold px-4 py-1 rounded-full mb-3 tracking-wider uppercase" data-aos="fade-up">Преимущества</span>
+      <h2 class="sh font-head font-extrabold text-3xl sm:text-4xl text-gray-900" data-aos="fade-up" data-aos-delay="100">Почему нам доверяют</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 mb-14">
+      <div class="trustitem group text-center p-6 rounded-3xl hover:bg-lt transition-all cursor-default border border-transparent hover:border-v1/10" data-aos="fade-up"><div class="ticon w-16 h-16 rounded-2xl bg-violet-100 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8 text-v1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg></div><h4 class="font-head font-bold text-gray-900 mb-2 text-sm">Комфортная обстановка</h4><p class="text-gray-400 text-xs leading-relaxed">Условия для комфортного и эффективного обучения</p></div>
+      <div class="trustitem group text-center p-6 rounded-3xl hover:bg-lt transition-all cursor-default border border-transparent hover:border-v1/10" data-aos="fade-up" data-aos-delay="70"><div class="ticon w-16 h-16 rounded-2xl bg-cyan-100 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8 text-cyan-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg></div><h4 class="font-head font-bold text-gray-900 mb-2 text-sm">Инновационные методы</h4><p class="text-gray-400 text-xs leading-relaxed">Нестандартные технологии обучения для максимального результата</p></div>
+      <div class="trustitem group text-center p-6 rounded-3xl hover:bg-lt transition-all cursor-default border border-transparent hover:border-v1/10" data-aos="fade-up" data-aos-delay="140"><div class="ticon w-16 h-16 rounded-2xl bg-orange-100 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg></div><h4 class="font-head font-bold text-gray-900 mb-2 text-sm">Уникальная технология</h4><p class="text-gray-400 text-xs leading-relaxed">Авторская методика подготовки к ЕНТ, ХТА, ЕГЭ, SAT, ACT</p></div>
+      <div class="trustitem group text-center p-6 rounded-3xl hover:bg-lt transition-all cursor-default border border-transparent hover:border-v1/10" data-aos="fade-up" data-aos-delay="210"><div class="ticon w-16 h-16 rounded-2xl bg-emerald-100 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></div><h4 class="font-head font-bold text-gray-900 mb-2 text-sm">Контроль качества</h4><p class="text-gray-400 text-xs leading-relaxed">Систематический контроль за качеством учебного процесса</p></div>
+      <div class="trustitem group text-center p-6 rounded-3xl hover:bg-lt transition-all cursor-default border border-transparent hover:border-v1/10" data-aos="fade-up" data-aos-delay="280"><div class="ticon w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8 text-pink-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg></div><h4 class="font-head font-bold text-gray-900 mb-2 text-sm">Опытные педагоги</h4><p class="text-gray-400 text-xs leading-relaxed">Высокая квалификация — выпускники лучших вузов Казахстана</p></div>
+    </div>
+    <div class="text-center" data-aos="zoom-in">
+      <a href="teachers.html" class="inline-flex items-center gap-3 bg-gradient-to-r from-v1 to-v2 hover:opacity-90 text-white font-head font-bold px-9 py-4 rounded-2xl shadow-xl shadow-v1/30 transition-all duration-300 hover:scale-105 hover:-translate-y-1 cursor-pointer text-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z"/></svg>
+        Познакомиться с преподавателями
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ СТАТИСТИКА ══ -->
+<section class="py-24 bg-dk relative overflow-hidden">
+  <div class="math-bg" id="mathBg2" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-v1/15 via-transparent to-c1/10"></div>
+  <div class="absolute right-0 top-0 w-[500px] h-[500px] rounded-full bg-v1/15 blur-3xl"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <h2 class="font-head font-extrabold text-3xl sm:text-4xl text-white mb-3" data-aos="fade-up">Наши результаты</h2>
+      <p class="text-white/45 text-sm" data-aos="fade-up" data-aos-delay="100">Цифры, которые говорят сами за себя</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white/6 backdrop-blur border border-white/10 rounded-3xl p-8 text-center hover:bg-white/10 transition-all" data-aos="fade-up"><div class="text-5xl font-head font-extrabold text-white mb-3"><span class="counter" data-to="94" data-suf="%">0</span></div><p class="text-white/55 text-sm leading-relaxed">пришедших к нам на ЕНТ по математике набирают максимальный балл</p></div>
+      <div class="bg-white/6 backdrop-blur border border-white/10 rounded-3xl p-8 text-center hover:bg-white/10 transition-all" data-aos="fade-up" data-aos-delay="100"><div class="text-5xl font-head font-extrabold text-white mb-3"><span class="counter" data-to="89" data-suf="%">0</span></div><p class="text-white/55 text-sm leading-relaxed">улучшили оценки по математике и физике</p></div>
+      <div class="bg-white/6 backdrop-blur border border-white/10 rounded-3xl p-8 text-center hover:bg-white/10 transition-all" data-aos="fade-up" data-aos-delay="200"><div class="text-5xl font-head font-extrabold text-white mb-3"><span class="counter" data-to="95" data-suf="%">0</span></div><p class="text-white/55 text-sm leading-relaxed">поступили в Лицей №134 после подготовки в нашем центре</p></div>
+      <div class="bg-white/6 backdrop-blur border border-white/10 rounded-3xl p-8 text-center hover:bg-white/10 transition-all" data-aos="fade-up" data-aos-delay="300"><div class="text-5xl font-head font-extrabold text-white mb-3"><span class="counter" data-to="83" data-suf="%">0</span></div><p class="text-white/55 text-sm leading-relaxed">поступили в РФМШ — Республиканскую физико-математическую школу</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ КАК ПРОХОДЯТ ЗАНЯТИЯ ══ -->
+<section id="lessons" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-lt text-v1 text-xs font-semibold px-4 py-1 rounded-full mb-3 tracking-wider uppercase" data-aos="fade-up">Процесс</span>
+      <h2 class="sh font-head font-extrabold text-3xl sm:text-4xl text-gray-900" data-aos="fade-up" data-aos-delay="100">Как проходят занятия</h2>
+      <p class="text-gray-500 mt-4 text-sm max-w-lg mx-auto" data-aos="fade-up" data-aos-delay="150">Живые уроки с преподавателем — не записи, а реальное взаимодействие</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="lessonGrid"></div>
+    <div class="grid sm:grid-cols-3 gap-5 mt-6">
+      <div class="flex items-start gap-4 p-5 bg-lt rounded-2xl" data-aos="fade-up"><div class="w-10 h-10 rounded-xl bg-v1/10 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-v1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25"/></svg></div><div><h4 class="font-head font-bold text-gray-900 mb-1 text-sm">Интерактивная доска</h4><p class="text-gray-400 text-xs leading-relaxed">Объяснение на живой онлайн-доске — наглядно, как в классе</p></div></div>
+      <div class="flex items-start gap-4 p-5 bg-lt rounded-2xl" data-aos="fade-up" data-aos-delay="100"><div class="w-10 h-10 rounded-xl bg-c1/10 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-c1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><h4 class="font-head font-bold text-gray-900 mb-1 text-sm">ДЗ с разбором</h4><p class="text-gray-400 text-xs leading-relaxed">Домашние задания с полным разбором на следующем уроке</p></div></div>
+      <div class="flex items-start gap-4 p-5 bg-lt rounded-2xl" data-aos="fade-up" data-aos-delay="200"><div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75z"/></svg></div><div><h4 class="font-head font-bold text-gray-900 mb-1 text-sm">Отчёты родителям</h4><p class="text-gray-400 text-xs leading-relaxed">После каждого урока — краткий отчёт о прогрессе ребёнка</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ОСНОВАТЕЛЬ ══ -->
+<section class="py-20 bg-lt">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div data-aos="fade-right" data-aos-duration="700" class="relative">
+        <div class="absolute -inset-6 bg-gradient-to-br from-v1/20 to-c1/15 rounded-3xl blur-2xl"></div>
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl max-w-sm mx-auto aspect-[3/4]">
+          <img src="assets/images/teachers/Основатель Центра Алиф - Дастан Кенжебек.jpg" alt="Дастан Кенжебек — основатель Alif" class="w-full h-full object-cover object-top" loading="lazy"/>
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-dk/90 via-dk/40 to-transparent p-6">
+            <div class="text-white font-head font-bold text-xl">Дастан Кенжебек</div>
+            <div class="text-v3 text-sm font-body mt-0.5">Основатель центра Alif</div>
+          </div>
+        </div>
+      </div>
+      <div data-aos="fade-left" data-aos-duration="700" data-aos-delay="100">
+        <span class="inline-block bg-v1/10 text-v1 text-xs font-semibold px-4 py-1 rounded-full mb-4">Основатель</span>
+        <h2 class="font-head font-extrabold text-2xl sm:text-3xl text-gray-900 mb-5 leading-tight">Математика — это не скучно.<br/><span class="text-v1">Мы это докажем.</span></h2>
+        <div class="space-y-4 text-gray-500 text-sm leading-relaxed">
+          <p>Центр Alif основан Дастаном Кенжебеком — педагогом и математиком, убеждённым, что каждый ребёнок способен полюбить точные науки при правильном подходе.</p>
+          <p>Мы работаем онлайн, что позволяет ученикам заниматься из любого города. Маленькие группы, живые уроки, домашние задания с разбором — всё для реального и быстрого результата.</p>
+          <p>С нами занимаются школьники с 1 по 11 класс. Готовим к ЕНТ, олимпиадам и просто помогаем подтянуть оценки.</p>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-4">
+          <a href="https://www.instagram.com/dastan_kenzhebek_math" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer hover:opacity-90 transition"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>Instagram</a>
+          <a href="#register" class="inline-flex items-center gap-2 bg-v1 hover:bg-v2 text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer transition">Записаться на урок</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ОТЗЫВЫ ══ -->
+<section id="reviews" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center mb-14">
+      <span class="inline-block bg-lt text-v1 text-xs font-semibold px-4 py-1 rounded-full mb-3 tracking-wider uppercase" data-aos="fade-up">Мнения родителей</span>
+      <h2 class="sh font-head font-extrabold text-3xl sm:text-4xl text-gray-900" data-aos="fade-up" data-aos-delay="100">Отзывы</h2>
+    </div>
+    <div class="grid lg:grid-cols-4 gap-5">
+      <div data-aos="fade-right" data-aos-duration="700">
+        <a href="https://www.instagram.com/reel/C4Nfww9irMV/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="block bg-gradient-to-b from-[#833AB4] via-[#FD1D1D] to-[#F77737] rounded-3xl overflow-hidden shadow-xl cursor-pointer group h-full min-h-[280px] relative" aria-label="Видео-отзыв в Instagram">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-white">
+            <svg class="w-8 h-8 mb-3 opacity-70" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <div class="playpulse w-14 h-14 bg-white/25 backdrop-blur rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="font-head font-bold text-center text-sm">Видео-отзыв родителя</div>
+            <div class="text-white/70 text-xs text-center mt-1">Нажмите — откроется в Instagram</div>
+            <div class="mt-2 bg-white/15 rounded-full px-3 py-1 text-xs text-white/80">@dastan_kenzhebek_math</div>
+          </div>
+        </a>
+      </div>
+      <div class="lg:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-4" id="reviewGrid"></div>
+    </div>
+    <div class="text-center mt-10" data-aos="fade-up">
+      <a href="https://www.instagram.com/dastan_kenzhebek_math" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white font-head font-bold px-8 py-3.5 rounded-2xl shadow-lg hover:scale-105 transition-transform cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Больше отзывов в Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ЗАПИСАТЬСЯ ══ -->
+<section id="register" class="py-20 bg-dk relative overflow-hidden">
+  <div class="math-bg" id="mathBg3" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-v1/20 to-c1/10"></div>
+  <div class="relative z-10 max-w-2xl mx-auto px-5">
+    <div class="text-center mb-10">
+      <h2 class="font-head font-extrabold text-3xl sm:text-4xl text-white mb-3" data-aos="fade-up">Записаться на пробное занятие</h2>
+      <p class="text-white/60 text-sm" data-aos="fade-up" data-aos-delay="100">Первый урок бесплатно. Заполните форму — заявка уйдёт через WhatsApp</p>
+    </div>
+    <form id="regForm" class="bg-white/8 backdrop-blur-xl border border-white/15 rounded-3xl p-8 space-y-4" data-aos="zoom-in" novalidate>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label for="pName" class="block text-white/80 text-xs font-semibold mb-1.5 tracking-wide uppercase">Имя родителя *</label><input type="text" id="pName" placeholder="Айгуль" class="fi w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-200 rounded-xl px-4 py-3 text-sm" required/></div>
+        <div><label for="pPhone" class="block text-white/80 text-xs font-semibold mb-1.5 tracking-wide uppercase">Телефон *</label><input type="tel" id="pPhone" placeholder="+7 700 000 0000" class="fi w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-200 rounded-xl px-4 py-3 text-sm" required/></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label for="cName" class="block text-white/80 text-xs font-semibold mb-1.5 tracking-wide uppercase">Имя ребёнка *</label><input type="text" id="cName" placeholder="Алишер" class="fi w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-200 rounded-xl px-4 py-3 text-sm" required/></div>
+        <div><label for="grade" class="block text-white/80 text-xs font-semibold mb-1.5 tracking-wide uppercase">Класс *</label>
+          <select id="grade" class="fi w-full bg-white text-gray-900 border border-gray-200 rounded-xl px-4 py-3 text-sm cursor-pointer" required>
+            <option value="" disabled selected class="text-gray-800">Выберите</option>
+            <option value="1 класс" class="text-gray-800">1 класс</option><option value="2 класс" class="text-gray-800">2 класс</option><option value="3 класс" class="text-gray-800">3 класс</option><option value="4 класс" class="text-gray-800">4 класс</option><option value="5 класс" class="text-gray-800">5 класс</option><option value="6 класс" class="text-gray-800">6 класс</option><option value="7 класс" class="text-gray-800">7 класс</option><option value="8 класс" class="text-gray-800">8 класс</option><option value="9 класс" class="text-gray-800">9 класс</option><option value="10 класс" class="text-gray-800">10 класс</option><option value="11 класс" class="text-gray-800">11 класс</option>
+          </select>
+        </div>
+      </div>
+      <div><label for="goal" class="block text-white/80 text-xs font-semibold mb-1.5 tracking-wide uppercase">Цель занятий</label>
+        <select id="goal" class="fi w-full bg-white text-gray-900 border border-gray-200 rounded-xl px-4 py-3 text-sm cursor-pointer">
+          <option value="Подтянуть оценки" class="text-gray-800">Подтянуть оценки</option><option value="Подготовка к ЕНТ" class="text-gray-800">Подготовка к ЕНТ</option><option value="Поступление в НИШ/РФМШ" class="text-gray-800">Поступление в НИШ/РФМШ</option><option value="Олимпиадная математика" class="text-gray-800">Олимпиадная математика</option><option value="Другое" class="text-gray-800">Другое</option>
+        </select>
+      </div>
+      <div><label for="comment" class="block text-white/80 text-xs font-semibold mb-1.5 tracking-wide uppercase">Комментарий</label><textarea id="comment" rows="3" placeholder="Расскажите подробнее о ситуации..." class="fi w-full bg-white text-gray-900 placeholder-gray-400 border border-gray-200 rounded-xl px-4 py-3 text-sm resize-none"></textarea></div>
+      <p id="fErr" class="text-red-400 text-xs hidden">Пожалуйста, заполните все обязательные поля</p>
+      <button type="submit" class="w-full bg-[#25D366] hover:bg-[#20c15e] text-white font-head font-bold text-base py-4 rounded-2xl transition-all hover:scale-[1.02] cursor-pointer flex items-center justify-center gap-3 shadow-xl">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Отправить заявку в WhatsApp
+      </button>
+      <p class="text-white/35 text-center text-xs">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Ответим в течение 30 минут.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="contact" class="bg-[#050611] text-white py-14">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+      <div><div class="flex items-center gap-2 mb-4"><div class="w-9 h-9 rounded-xl bg-v1 flex items-center justify-center"><span class="font-head font-bold text-lg">A</span></div><span class="font-head font-bold text-xl">Alif</span></div><p class="text-white/40 text-sm leading-relaxed">Онлайн образовательный центр математики. Учимся с удовольствием и достигаем результата.</p></div>
+      <div><h4 class="font-head font-bold text-v3 mb-4 text-xs uppercase tracking-wider">Курсы</h4><ul class="space-y-2 text-white/40 text-sm"><li><a href="courses/repetitorstvo.html" class="hover:text-white transition-colors cursor-pointer">Репетиторство</a></li><li><a href="courses/nish.html" class="hover:text-white transition-colors cursor-pointer">Поступление в НИШ и РФМШ</a></li><li><a href="courses/ent.html" class="hover:text-white transition-colors cursor-pointer">ЕНТ и международные экзамены</a></li><li><a href="courses/olimpiad.html" class="hover:text-white transition-colors cursor-pointer">Олимпиадная математика</a></li><li><a href="courses/summer.html" class="hover:text-white transition-colors cursor-pointer">Летняя школа</a></li><li><a href="courses/online.html" class="hover:text-white transition-colors cursor-pointer">Репетиторство онлайн</a></li></ul></div>
+      <div><h4 class="font-head font-bold text-v3 mb-4 text-xs uppercase tracking-wider">Ссылки</h4><ul class="space-y-2 text-white/40 text-sm"><li><a href="#about" class="hover:text-white transition-colors cursor-pointer">О центре</a></li><li><a href="teachers.html" class="hover:text-white transition-colors cursor-pointer">Преподаватели</a></li><li><a href="#reviews" class="hover:text-white transition-colors cursor-pointer">Отзывы</a></li><li><a href="#register" class="hover:text-white transition-colors cursor-pointer">Записаться</a></li></ul></div>
+      <div><h4 class="font-head font-bold text-v3 mb-4 text-xs uppercase tracking-wider">Контакты</h4>
+        <div class="space-y-3">
+          <a href="https://wa.me/77785267913" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-white/40 hover:text-white transition-colors cursor-pointer group"><div class="w-9 h-9 rounded-lg bg-[#25D366]/15 group-hover:bg-[#25D366]/30 flex items-center justify-center flex-shrink-0 transition-colors"><svg class="w-4 h-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div><span class="text-sm">+7 778 526 7913</span></a>
+          <a href="https://www.instagram.com/dastan_kenzhebek_math" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-white/40 hover:text-white transition-colors cursor-pointer group"><div class="w-9 h-9 rounded-lg bg-pink-500/15 group-hover:bg-pink-500/30 flex items-center justify-center flex-shrink-0 transition-colors"><svg class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><span class="text-sm">@dastan_kenzhebek_math</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/8 pt-6 text-center text-white/25 text-xs">© 2024 Образовательный центр Alif. Все права защищены.</div>
+  </div>
+</footer>
+
+<!-- Floating WA -->
+<a id="fwa" href="https://wa.me/77785267913?text=Хочу%20записаться%20на%20пробное%20занятие%20в%20центр%20Alif" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-xl cursor-pointer hover:scale-110 transition-transform" aria-label="WhatsApp">
+  <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Lightbox -->
+<div id="lb" class="fixed inset-0 z-[100] bg-black/92 hidden items-center justify-center p-4">
+  <button onclick="closeLb()" class="absolute top-5 right-5 text-white w-10 h-10 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25 transition cursor-pointer" aria-label="Закрыть"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+  <img id="lbImg" src="" alt="" class="max-w-full max-h-[90vh] rounded-2xl object-contain"/>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({once:true,offset:70,duration:700});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60));
+const mob=document.getElementById('mob');
+document.getElementById('burger').addEventListener('click',()=>mob.classList.toggle('open'));
+function closeMob(){mob.classList.remove('open')}
+
+function spawnMath(id,n=20){
+  const s=['+','−','×','÷','=','π','∑','√','∞','%','²','x','y','α','∫','Δ','f(x)','≤','≥','∈'];
+  const c=document.getElementById(id);if(!c)return;
+  for(let i=0;i<n;i++){const e=document.createElement('span');e.className='ms';e.textContent=s[Math.floor(Math.random()*s.length)];e.style.cssText=`left:${Math.random()*100}%;font-size:${1.4+Math.random()*2.8}rem;animation-duration:${14+Math.random()*18}s;animation-delay:${Math.random()*18}s`;c.appendChild(e);}
+}
+spawnMath('mathBg');spawnMath('mathBg2');spawnMath('mathBg3',14);
+
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){animC(e.target);obs.unobserve(e.target)}})},{threshold:.5});
+document.querySelectorAll('.counter').forEach(c=>obs.observe(c));
+function animC(el){const to=+el.dataset.to,suf=el.dataset.suf||'',d=1600,step=to/(d/16);let cur=0;const t=setInterval(()=>{cur=Math.min(cur+step,to);el.textContent=Math.floor(cur)+suf;if(cur>=to)clearInterval(t)},16);}
+
+const lessons=[
+  {img:'../assets/images/lessons/2026-04-14_11-19-57.png',t:'Объяснение темы',d:'Преподаватель разбирает тему подробно — с примерами и вопросами к ученику'},
+  {img:'../assets/images/lessons/2026-04-14_11-20-11.png',t:'Решение задач',d:'Ученик решает задачи при поддержке учителя, ошибки разбираются сразу'},
+  {img:'../assets/images/lessons/2026-04-14_11-20-25.png',t:'Интерактивная доска',d:'Наглядное объяснение на живой онлайн-доске'},
+  {img:'../assets/images/lessons/2026-04-14_11-20-38.png',t:'Домашние задания',d:'ДЗ после каждого урока с полным разбором на следующем занятии'},
+  {img:'../assets/images/lessons/2026-04-14_11-20-56.png',t:'Контрольные срезы',d:'Мини-тесты для отслеживания прогресса и коррекции плана'},
+  {img:'../assets/images/lessons/2026-04-14_11-21-08.png',t:'Отчёт родителям',d:'После занятия родители получают краткий отчёт о прогрессе'},
+];
+// Fix paths for index (same level)
+const isIndex=!window.location.pathname.includes('/courses/');
+const lg=document.getElementById('lessonGrid');
+lessons.forEach((l,i)=>{
+  const src=isIndex?l.img.replace('../',''):l.img;
+  const d=document.createElement('div');d.className='rounded-2xl overflow-hidden shadow-sm border border-gray-100 bg-white hover:shadow-lg transition-shadow';d.dataset.aos='fade-up';d.dataset.aosDelay=String(i*70);
+  d.innerHTML=`<div class="aspect-video overflow-hidden"><img src="${src}" alt="${l.t}" class="limgh w-full h-full object-cover" loading="lazy"/></div><div class="p-5"><div class="flex items-center gap-2 mb-2"><div class="w-6 h-6 rounded-lg bg-violet-100 flex items-center justify-center flex-shrink-0"><span class="text-v1 font-head font-bold text-xs">${i+1}</span></div><h3 class="font-head font-bold text-gray-900 text-sm">${l.t}</h3></div><p class="text-gray-400 text-xs leading-relaxed">${l.d}</p></div>`;
+  lg.appendChild(d);
+});
+
+const revSrcs=['assets/images/reviews/422601652_18009150443197124_3653400433809179560_n.jpg','assets/images/reviews/422610825_18009150386197124_5714107970316711667_n.jpg','assets/images/reviews/422625054_18009150593197124_8549577342142014161_n.jpg','assets/images/reviews/422632875_18009150575197124_8504597853648248813_n.jpg','assets/images/reviews/422693070_18009150401197124_5648360015377891961_n.jpg','assets/images/reviews/541269019_18063958799197124_1766973359507797658_n.jpg','assets/images/reviews/541538708_18063958832197124_7906736904441484338_n.jpg','assets/images/reviews/542682536_18063958769197124_6889071704127632535_n.jpg'];
+const rg=document.getElementById('reviewGrid');
+revSrcs.forEach((src,i)=>{
+  const d=document.createElement('div');d.className='rcard rounded-2xl overflow-hidden shadow-sm border border-gray-100 cursor-zoom-in';d.dataset.aos='fade-up';d.dataset.aosDelay=String((i%3)*70);
+  d.innerHTML=`<img src="${src}" alt="Отзыв ${i+1}" class="w-full aspect-square object-cover" loading="lazy" onclick="openLb('${src}','Отзыв ${i+1}')"/>`;
+  rg.appendChild(d);
+});
+AOS.refresh();
+
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+function openLb(src,alt){lbImg.src=src;lbImg.alt=alt;lb.classList.replace('hidden','flex');document.body.style.overflow='hidden'}
+function closeLb(){lb.classList.replace('flex','hidden');document.body.style.overflow=''}
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+document.getElementById('regForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const p=document.getElementById('pName').value.trim();
+  const ph=document.getElementById('pPhone').value.trim();
+  const c=document.getElementById('cName').value.trim();
+  const g=document.getElementById('grade').value;
+  const err=document.getElementById('fErr');
+  if(!p||!ph||!c||!g){err.classList.remove('hidden');return}
+  err.classList.add('hidden');
+  const goal=document.getElementById('goal').value;
+  const com=document.getElementById('comment').value.trim();
+  const msg=['📚 *Заявка — центр Alif*','',`👤 Родитель: ${p}`,`📞 Телефон: ${ph}`,`👦 Ребёнок: ${c}`,`📖 Класс: ${g}`,`🎯 Цель: ${goal}`,com?`💬 ${com}`:''].filter(Boolean).join('\n');
+  window.open('https://wa.me/77785267913?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>
+
